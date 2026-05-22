@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>高级母婴护理师 - 李肖玲的个人专属简历</title>
+    <style>
+        /* 整体视觉风格：温馨、干净、优雅的母婴粉嫩色调 */
+        :root {
+            --primary-pink: #FF8E9E;     /* 温馨主色粉 */
+            --secondary-bg: #FFF5F6;     /* 极柔和浅粉背景 */
+            --warm-gold: #D4A373;        /* 专业高级淡金 */
+            --text-dark: #3F3F3F;        /* 柔和黑 */
+            --text-muted: #7E7E7E;       /* 辅助灰 */
+            --card-shadow: 0 6px 16px rgba(255, 142, 158, 0.08);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; 
+            background-color: var(--secondary-bg); 
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 95px; /* 预留给底部悬浮一键触达按钮 */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 顶部大牌级温馨形象区 */
+        .header {
+            background: linear-gradient(135deg, #FFE4E8 0%, var(--primary-pink) 100%);
+            text-align: center;
+            padding: 45px 20px 35px;
+            border-radius: 0 0 32px 32px;
+            box-shadow: 0 8px 24px rgba(255, 142, 158, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+        .header::after {
+            content: "🌸"; position: absolute; right: 8%; top: 12%; font-size: 26px; opacity: 0.5;
+        }
+        .header::before {
+            content: "✨"; position: absolute; left: 10%; bottom: 18%; font-size: 22px; opacity: 0.6;
+        }
+        
+        /* 头像容器 */
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            background-color: #FFE4E8;
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .avatar-container:hover .avatar {
+            transform: scale(1.02);
+            filter: brightness(0.9);
+        }
+        .badge {
+            position: absolute;
+            bottom: 0px; right: 0px;
+            background: linear-gradient(135deg, #FF6B81 0%, #E05368 100%);
+            color: white;
+            font-size: 11px; padding: 3px 10px;
+            border-radius: 12px; border: 2px solid white;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            pointer-events: none;
+        }
+        .name { font-size: 28px; font-weight: 600; color: #4A2E35; margin-bottom: 4px; }
+        .tagline { font-size: 14px; color: #6B434C; font-weight: 500; opacity: 0.95; letter-spacing: 0.5px; }
+
+        /* 卡片式柔和布局 */
+        .container { padding: 16px; }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 22px 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 230, 233, 0.4);
+        }
+        .card-title {
+            font-size: 18px;
+            color: #E05368;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+        .card-title::before {
+            content: ""; display: inline-block;
+            width: 5px; height: 18px;
+            background: linear-gradient(180deg, #FF8E9E, #E05368);
+            border-radius: 3px; margin-right: 8px;
+        }
+
+        /* 基础资料网格 */
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+        }
+        .info-item { font-size: 15px; display: flex; align-items: center; }
+        .info-label { color: var(--text-muted); width: 55px; flex-shrink: 0; }
+        .info-val { color: #333; font-weight: 500; }
+
+        /* 暖色手写信风格自我介绍 */
+        .letter-box {
+            background: #FFFDF9;
+            border: 1px dashed #FFD1D7;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: #4A2E35;
+            text-align: justify;
+            position: relative;
+        }
+        .letter-box::after {
+            content: "💌"; position: absolute; right: 12px; bottom: 12px; font-size: 20px; opacity: 0.2;
+        }
+        .letter-title {
+            font-weight: bold;
+            color: #E05368;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 培训证书与勋章 */
+        .tag-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .badge-tag {
+            background-color: #FFF0F2; color: #EF5B70;
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 500;
+            border: 1px solid rgba(255,142,158,0.15);
+        }
+
+        /* 专业服务小节 */
+        .service-section { margin-bottom: 16px; }
+        .service-type { font-size: 15px; font-weight: 600; color: #4A2E35; margin-bottom: 6px; display: flex; align-items: center; }
+        .service-type::before { content: "💗"; font-size: 12px; margin-right: 6px; }
+        .service-details { font-size: 14px; color: var(--text-muted); padding-left: 18px; text-align: justify; }
+        .highlight { color: #E05368; font-weight: 500; }
+
+        /* 视觉图片墙及栅格 */
+        .section-subtitle { font-size: 14px; color: var(--warm-gold); font-weight: 600; margin: 14px 0 8px; display: block; }
+        .image-gallery-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+        }
+        
+        /* 交互提示图片样式 */
+        .gallery-img, .featured-img, .screenshot-card {
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s, filter 0.2s;
+            position: relative;
+            background-color: #FFF0F2;
+        }
+        .gallery-img:hover, .featured-img:hover, .screenshot-card:hover {
+            filter: brightness(0.9);
+            transform: scale(0.98);
+        }
+        
+        .gallery-img {
+            width: 100%; aspect-ratio: 1; border-radius: 12px; object-fit: cover;
+            border: 1px solid rgba(255, 142, 158, 0.15);
+        }
+        .featured-img {
+            width: 100%; height: 220px; border-radius: 16px; object-fit: cover; margin-bottom: 10px;
+            border: 1px solid rgba(255, 142, 158, 0.15);
+        }
+
+        /* 微信好评与截图展示专区 */
+        .feedback-item { margin-bottom: 22px; border-bottom: 1px dashed #FFE6E9; padding-bottom: 16px; }
+        .feedback-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .feedback-user { font-size: 14px; font-weight: bold; color: #555; margin-bottom: 6px; display: flex; justify-content: space-between; }
+        .feedback-stars { color: #FFB800; font-size: 12px; }
+        .speech-bubble {
+            background: #F9F9F9; border-radius: 16px; padding: 14px 16px;
+            font-size: 14px; color: #333; position: relative; text-align: justify;
+            border: 1px solid #F0F0F0; margin-bottom: 10px;
+        }
+        .speech-bubble::before {
+            content: ""; position: absolute; left: 24px; top: -8px;
+            width: 0; height: 0; border-left: 8px solid transparent;
+            border-right: 8px solid transparent; border-bottom: 8px solid #F9F9F9;
+        }
+
+        /* 🔍 微信反馈折叠控制按钮 */
+        .screenshot-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #E05368;
+            font-size: 13px;
+            font-weight: 600;
+            background: #FFF2F4;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 8px;
+            border: 1px solid rgba(255, 142, 158, 0.2);
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+        .screenshot-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 横向滚动的微信截图容器 - 默认折叠隐藏 */
+        .screenshot-scroll {
+            display: none !important; /* 默认关闭，让排版清爽至极 */
+            gap: 8px; overflow-x: auto; padding: 8px 0 4px;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none;  /* IE */
+            margin-top: 8px;
+            border-top: 1px dashed rgba(255, 142, 158, 0.15);
+        }
+        .screenshot-scroll::-webkit-scrollbar { display: none; /* Chrome Safari */ }
+        .screenshot-card {
+            flex: 0 0 46%; aspect-ratio: 0.75; border-radius: 10px; object-fit: cover;
+            border: 1px solid #EAEAEA;
+        }
+
+        /* 服务条款卡片 */
+        .rules-card { background-color: #FFFDF9; border: 1px solid #F5E8D3 !important; }
+        .rules-text { font-size: 14px; color: #785A43; }
+
+        /* 底部操作区：一键直达，手势顺畅 */
+        .footer-action {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+            display: flex; gap: 12px;
+            box-shadow: 0 -6px 20px rgba(165, 120, 130, 0.1);
+            z-index: 1000;
+        }
+        .action-btn {
+            flex: 1; text-align: center; padding: 14px; border-radius: 28px;
+            font-size: 16px; font-weight: bold; text-decoration: none;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: all 0.25s ease;
+        }
+        .btn-call {
+            background: linear-gradient(135deg, #FF758C 0%, #FF7EB3 100%);
+            color: white; box-shadow: 0 4px 12px rgba(255, 117, 140, 0.35);
+        }
+        .btn-wx {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: white; box-shadow: 0 4px 12px rgba(46, 204, 113, 0.35);
+        }
+
+        .footer-motto {
+            font-size: 12px; color: #A57882; text-align: center;
+            margin-top: 15px; margin-bottom: 25px; font-style: italic;
+        }
+
+        /* 🔍 全新无损大图查看灯箱弹窗样式 */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.92);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        .lightbox-content {
+            max-width: 95%;
+            max-height: 85vh;
+            object-fit: contain; /* 保证整张图完全无损显示，不裁剪任何边缘 */
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            transform: scale(0.95);
+            transition: transform 0.25s ease;
+        }
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 25px; right: 25px;
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(0,0,0,0.4);
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 14px;
+            background: rgba(0,0,0,0.6);
+            padding: 6px 16px;
+            border-radius: 20px;
+            text-align: center;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部核心形象区 -->
+    <div class="header">
+        <div class="avatar-container">
+            <img class="avatar" src="images/li_xiaoling.jpg" alt="李肖玲阿姨形象照" id="avatar-img">
+            <div class="badge">高级母婴护理师</div>
+        </div>
+        <div class="name">李肖玲</div>
+        <div class="tagline">✨ 关爱宝宝，更要关爱妈妈！✨</div>
+    </div>
+
+    <div class="container">
+        
+        <!-- 自我介绍与基本资料 -->
+        <div class="card">
+            <div class="card-title">李肖玲阿姨基本资料</div>
+            <div class="info-grid">
+                <div class="info-item"><span class="info-label">年龄：</span><span class="info-val">42岁</span></div>
+                <div class="info-item"><span class="info-label">籍贯：</span><span class="info-val">广西</span></div>
+                <div class="info-item"><span class="info-label">属相：</span><span class="info-val">猪</span></div>
+                <div class="info-item"><span class="info-label">民族：</span><span class="info-val">汉族</span></div>
+                <div class="info-item"><span class="info-label">身高：</span><span class="info-val">158cm</span></div>
+                <div class="info-item"><span class="info-label">体重：</span><span class="info-val">54kg</span></div>
+            </div>
+            
+            <div class="letter-box">
+                <div class="letter-title">✍️ 亲爱的宝爸宝妈：</div>
+                宝爸宝妈您们好！我是月嫂李肖玲，非常感谢您在百忙之中抽空联系我，给我这次珍贵的机会！恭喜您家即将迎来可爱的小宝宝。<br><br>
+                我是<b>2022年开始从事月嫂工作</b>，持有高级母婴护理师证、月子餐证、催乳证、早教证。<br><br>
+                在性格上，我<b>性格温和，亲和力强，干净利落，非常有责任心，阳光开朗，积极向上，眼里有活，不计较</b>。与客户沟通融洽，对产妇耐心，对宝宝细心，和老人相处愉快。
+            </div>
+        </div>
+
+        <!-- 证书 -->
+        <div class="card">
+            <div class="card-title">专业资质与培训证书</div>
+            <div class="tag-container">
+                <span class="badge-tag">高级母婴护理师证</span>
+                <span class="badge-tag">专业催乳师证</span>
+                <span class="badge-tag">科学早教证</span>
+                <span class="badge-tag">高级月子餐证</span>
+                <span class="badge-tag">辅食证</span>
+                <span class="badge-tag">产康证</span>
+                <span class="badge-tag">创新融合营养餐证</span>
+            </div>
+            <span class="section-subtitle">🛡️ 专业资质原件实拍（点击可放大）：</span>
+            <div class="image-gallery-grid">
+                <img class="gallery-img" src="images/cert1.jpg" alt="高级母婴护理师证">
+                <img class="gallery-img" src="images/cert2.jpg" alt="催乳与早教证">
+                <img class="gallery-img" src="images/health.jpg" alt="三甲医院健康体检报告">
+            </div>
+        </div>
+
+        <!-- 核心服务范围 -->
+        <div class="card">
+            <div class="card-title">专业护理与服务范围</div>
+            
+            <div class="service-section">
+                <div class="service-type">宝宝精细呵护</div>
+                <div class="service-details">
+                    日常起居护理、洗澡、做操、抚触、早教、黄疸仔细观察、二便清洗、脐带专业消毒、科学喂奶。还包括宝宝衣服与奶具的精细清洗、严格消毒，房间卫生及生活起居的打理。<br>
+                    <span class="highlight">特别精通新生儿黄疸、湿疹、热疹、尿布疹、脐带、肠胀气、肠绞痛等常见病的观察与科学护理，能帮助宝宝迅速打造健康规律的睡眠与喂养规律。</span>
+                </div>
+            </div>
+
+            <div class="service-section">
+                <div class="service-type">产妇产康与调理</div>
+                <div class="service-details">
+                    乳房专业护理（包括无痛开奶、乳腺疏通）、指导和亲自协助宝妈科学喂奶。<span class="highlight">熟练掌握伤口科学护理、恶露精准观察、产褥期个人卫生清洁（擦澡、科学洗头）</span>，并且擅长产后心理疏导，全方位预防产后焦虑。
+                </div>
+            </div>
+
+            <div class="service-section">
+                <div class="service-type">高级营养膳食</div>
+                <div class="service-details">
+                    擅长制作<span class="highlight">科学控糖月子餐、营养均衡的阶段性配餐</span>，并根据产后体质进行精细膳食调理。同时对宝宝辅食制作、各种高颜值烘焙面包及精致点心也信手拈来。
+                </div>
+            </div>
+        </div>
+
+        <!-- 美食艺术展示区 -->
+        <div class="card">
+            <div class="card-title">李阿姨精选月子膳食与烘焙</div>
+            <img class="featured-img" src="images/food_main.jpg" alt="李肖玲阿姨亲手做的精品粤式月子餐套餐">
+            <span class="section-subtitle">🥐 科学点心与控糖家常菜：</span>
+            <div class="image-gallery-grid">
+                <img class="gallery-img" src="images/food1.jpg" alt="花样家常炒菜与小丸子汤">
+                <img class="gallery-img" src="images/food2.jpg" alt="创新低糖全麦烘焙面包">
+                <img class="gallery-img" src="images/food3.jpg" alt="滋补炖汤与花胶粗粮盏">
+                <img class="gallery-img" src="images/food4.jpg" alt="清爽家常粤式家常小炒">
+                <img class="gallery-img" src="images/food5.jpg" alt="高蛋白健康清蒸海鲜大餐">
+                <img class="gallery-img" src="images/food6.jpg" alt="精致手作点心下午茶系列">
+            </div>
+        </div>
+
+        <!-- 与宝宝留念合集 -->
+        <div class="card">
+            <div class="card-title">爱心陪伴 · 与宝宝留念合集</div>
+            <span class="section-subtitle">📸 陪伴温馨瞬间：</span>
+            <div class="image-gallery-grid">
+                <img class="gallery-img" src="images/baby1.jpg" alt="贴心呵护睡熟的小宝宝">
+                <img class="gallery-img" src="images/baby2.jpg" alt="小心翼翼喂奶与排嗝">
+                <img class="gallery-img" src="images/baby3.jpg" alt="喂奶安抚温馨对视">
+                <img class="gallery-img" src="images/baby4.jpg" alt="细心给小宝宝洗澡">
+                <img class="gallery-img" src="images/baby5.jpg" alt="陪醒着的小宝宝做互动练习">
+                <img class="gallery-img" src="images/baby6.jpg" alt="和满月出院的小宝宝道别留影">
+            </div>
+        </div>
+
+        <!-- 真实口碑反馈与微信截图展示区 -->
+        <div class="card">
+            <div class="card-title">雇主评价及真心话反馈</div>
+            
+            <!-- 好评一 -->
+            <div class="feedback-item">
+                <div class="feedback-user">
+                    <span>福宝妈妈 🌟🌟🌟🌟🌟</span>
+                    <span style="font-size: 12px; color: var(--text-muted);">2025.04.17</span>
+                </div>
+                <div class="speech-bubble">
+                    “感谢李姐无微不至的照顾。福宝洗脸、洗澡、拍嗝让我感觉到真的是<span class="highlight">术业有专攻</span>，给福宝养成了很好的作息规律！做的饭也色香味俱全。有你在我完全不是孤军奋斗。”
+                </div>
+                <!-- 📸 折叠切换按钮与可滑动的隐藏截图容器 -->
+                <div class="screenshot-toggle-btn" data-target="screenshot-group-1">
+                    📷 查看真实微信聊天截图 (2张) ▾
+                </div>
+                <div class="screenshot-scroll" id="screenshot-group-1">
+                    <img class="screenshot-card" src="images/review1.jpg" alt="福宝妈妈微信聊天实录1">
+                    <img class="screenshot-card" src="images/review2.jpg" alt="福宝妈妈微信聊天实录2">
+                </div>
+            </div>
+
+            <!-- 好评二 -->
+            <div class="feedback-item">
+                <div class="feedback-user">
+                    <span>上海宝妈 🌟🌟🌟🌟🌟</span>
+                    <span style="font-size: 12px; color: var(--text-muted);">2024.11.20</span>
+                </div>
+                <div class="speech-bubble">
+                    “第一天来玲姐就很亲切，迅速换衣服开始忙活。不仅做的餐好吃，最关键是<span class="highlight">像知心姐姐一样</span>，安慰和梳理我的心理情绪。母乳凹陷喂奶很痛，她夜里也陪着我熬汤、熬奶、按摩！”
+                </div>
+                <!-- 📸 折叠切换按钮与可滑动的隐藏截图容器 -->
+                <div class="screenshot-toggle-btn" data-target="screenshot-group-2">
+                    📷 查看真实微信聊天截图 (2张) ▾
+                </div>
+                <div class="screenshot-scroll" id="screenshot-group-2">
+                    <img class="screenshot-card" src="images/review3.jpg" alt="上海宝妈微信致谢长文1">
+                    <img class="screenshot-card" src="images/review4.jpg" alt="上海宝妈微信致谢长文2">
+                </div>
+            </div>
+        </div>
+
+        <!-- 约定条款 -->
+        <div class="card rules-card">
+            <div class="card-title" style="color: var(--warm-gold);">李阿姨服务约定</div>
+            <div class="rules-text">
+                📌 <b>工作时间：</b>每个周期为 <b>26天</b>。<br>
+                📌 <b>假期约定：</b>在职期间享受国家法定节假日三倍工资或调带薪休假。
+            </div>
+        </div>
+
+        <div class="footer-motto">—— 用真心、爱心、细心、耐心服务好每一位宝妈与宝宝 ——</div>
+    </div>
+
+    <!-- 底部悬浮快捷联系工具栏 -->
+    <div class="footer-action">
+        <!-- 💡 真实电话号码 18174267786 已经自动填入下面 -->
+        <a href="tel:18174267786" class="action-btn btn-call" id="phone-btn">📞 一键电话咨询: 18174267786</a>
+        <a href="javascript:void(0);" class="action-btn btn-wx" id="wechat-preview-trigger">💬 微信扫码联系</a>
+    </div>
+
+    <!-- 全屏无损大图灯箱弹窗 -->
+    <div class="lightbox-modal" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- 交互逻辑脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 灯箱控制逻辑
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+            const openLightbox = (src, text) => {
+                lightboxImg.src = src;
+                lightboxCaption.textContent = text || '查看大图';
+                lightbox.classList.add('active');
+            };
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+                setTimeout(() => { lightboxImg.src = ''; }, 250);
+            };
+
+            if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target !== lightboxImg && e.target !== lightboxCaption) {
+                        closeLightbox();
+                    }
+                });
+            }
+
+            // 📸 微信反馈折叠展开逻辑
+            const toggles = document.querySelectorAll('.screenshot-toggle-btn');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const targetId = toggle.getAttribute('data-target');
+                    const targetContainer = document.getElementById(targetId);
+                    if (targetContainer) {
+                        const isHidden = window.getComputedStyle(targetContainer).display === 'none';
+                        if (isHidden) {
+                            targetContainer.style.setProperty('display', 'flex', 'important');
+                            toggle.innerHTML = '📷 收起微信截图 ▲';
+                            toggle.style.background = '#FF8E9E';
+                            toggle.style.color = 'white';
+                        } else {
+                            const count = targetContainer.querySelectorAll('img').length;
+                            toggle.innerHTML = `📷 查看真实微信聊天截图 (${count}张) ▾`;
+                            toggle.style.background = '#FFF2F4';
+                            toggle.style.color = '#E05368';
+                            targetContainer.style.setProperty('display', 'none', 'important');
+                        }
+                    }
+                });
+            });
+
+            // 绑定大图弹窗动作
+            const allImages = document.querySelectorAll('.gallery-img, .featured-img, .screenshot-card, .avatar-container img');
+            allImages.forEach((element) => {
+                element.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    let targetSrc = "";
+                    let captionText = "";
+                    if (element.tagName === 'IMG') {
+                        targetSrc = element.src;
+                        captionText = element.alt;
+                    } else {
+                        const internalImg = element.querySelector('img');
+                        if (internalImg) targetSrc = internalImg.src;
+                        captionText = element.getAttribute('data-caption') || "实操风采展示";
+                    }
+                    if (targetSrc && targetSrc !== "") {
+                        openLightbox(targetSrc, captionText);
+                    }
+                });
+            });
+
+            // 微信一键扫码大图弹层
+            const wechatBtn = document.getElementById('wechat-preview-trigger');
+            if (wechatBtn) {
+                wechatBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const qrSrc = 'images/wechat_qr.jpg';
+                    openLightbox(qrSrc, "请在屏幕上长按此二维码，添加李肖玲阿姨微信沟通");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
